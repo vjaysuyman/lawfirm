@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanguard Law — Citizenship &amp; Immigration Counsel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0b1322;
+      --navy-2: #111c33;
+      --slate: #1e293b;
+      --gold: #c29b5c;
+      --gold-light: #d9b982;
+      --gold-dim: rgba(194, 155, 92, 0.22);
+      --ivory: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #16181d;
+      --ink-muted: #57534e;
+      --ink-subtle: #78716c;
+      --border: rgba(22, 24, 29, 0.1);
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --shadow-sm: 0 6px 20px rgba(11, 19, 34, 0.06);
+      --shadow-md: 0 18px 42px rgba(11, 19, 34, 0.12);
+      --shadow-gold: 0 14px 32px rgba(194, 155, 92, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header / Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(11, 19, 34, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+    }
+
+    .crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 1px solid rgba(194, 155, 92, 0.65);
+      background: linear-gradient(145deg, rgba(194, 155, 92, 0.16), rgba(11, 19, 34, 0.9));
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .wordmark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.78);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 86px 0 130px;
+      color: #fff;
+      background:
+        linear-gradient(100deg, rgba(8, 14, 26, 0.94) 0%, rgba(15, 23, 42, 0.82) 52%, rgba(15, 23, 42, 0.42) 100%),
+        radial-gradient(circle at 80% 25%, rgba(194, 155, 92, 0.2), transparent 45%),
+        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 660px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.2vw, 4.3rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(226, 232, 240, 0.9);
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #d3b074 0%, #b58d4d 100%);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      border: none;
+      box-shadow: var(--shadow-gold);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(194, 155, 92, 0.34);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--gold-light);
+    }
+
+    /* Floating Trust Bar */
+    .trust-wrap {
+      position: relative;
+      margin-top: -54px;
+      z-index: 20;
+    }
+
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--navy-2);
+      border: 1px solid rgba(194, 155, 92, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 24px 60px rgba(8, 14, 26, 0.28);
+      overflow: hidden;
+    }
+
+    .trust-item {
+      padding: 26px 24px;
+      border-right: 1px solid var(--border-dark);
+      position: relative;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--gold-light);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .trust-item span {
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.76);
+      font-weight: 500;
+    }
+
+    /* Section Base */
+    section.section {
+      padding: 96px 0;
+    }
+
+    .sec-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .sec-head {
+      max-width: 640px;
+      margin-bottom: 52px;
+    }
+
+    .sec-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 600;
+      line-height: 1.16;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .sec-head p {
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    /* Practice Areas */
+    .practices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .practice-card {
+      background: var(--surface);
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .practice-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(194, 155, 92, 0.75);
+      box-shadow: 0 22px 48px rgba(11, 19, 34, 0.11), 0 0 0 1px rgba(194, 155, 92, 0.25);
+    }
+
+    .practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .practice-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 4px;
+      background: rgba(194, 155, 92, 0.12);
+      color: #9b7438;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .practice-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      color: rgba(194, 155, 92, 0.72);
+      font-weight: 600;
+    }
+
+    .practice-card h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .practice-card p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .practice-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--ink);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .practice-list li::before {
+      content: "— ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* About / Why Vanguard */
+    .about-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      min-height: 430px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0b1322 0%, #1e293b 65%, #334155 100%);
+      border: 1px solid rgba(194, 155, 92, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px;
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-visual::before {
+      content: "⚖";
+      position: absolute;
+      top: 38px;
+      right: 38px;
+      font-size: 5.5rem;
+      color: rgba(194, 155, 92, 0.22);
+      line-height: 1;
+    }
+
+    .about-visual .tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .about-visual h3 {
+      font-size: 1.7rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .about-visual p {
+      color: rgba(226, 232, 240, 0.8);
+      font-size: 0.92rem;
+      max-width: 420px;
+    }
+
+    .gold-checklist {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin: 24px 0 32px;
+    }
+
+    .gold-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .gold-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 2px;
+      background: rgba(194, 155, 92, 0.16);
+      border: 1px solid var(--gold);
+      color: #9b7438;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Attorneys */
+    .attorneys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .attorney-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .attorney-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .attorney-photo-wrap {
+      position: relative;
+      height: 280px;
+      background: var(--navy-2);
+      overflow: hidden;
+    }
+
+    .attorney-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .initials-badge {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 3px;
+      background: var(--navy);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .attorney-body {
+      padding: 24px 26px;
+    }
+
+    .attorney-body h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .attorney-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #9b7438;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .attorney-bar {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Testimonials (Dark Navy) */
+    .testimonials-section {
+      background: linear-gradient(180deg, var(--navy) 0%, #070d18 100%);
+      color: #fff;
+    }
+
+    .testimonials-section .sec-head h2 {
+      color: #fff;
+    }
+
+    .testimonials-section .sec-head p {
+      color: rgba(203, 213, 225, 0.82);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .quote-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .stars {
+      color: var(--gold-light);
+      letter-spacing: 3px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .quote-card p {
+      color: rgba(226, 232, 240, 0.9);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .client-meta strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .client-meta span {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background:
+        linear-gradient(95deg, rgba(11, 19, 34, 0.95), rgba(30, 41, 59, 0.9)),
+        radial-gradient(circle at 90% 50%, rgba(194, 155, 92, 0.25), transparent 55%);
+      color: #fff;
+      padding: 72px 0;
+      border-top: 1px solid rgba(194, 155, 92, 0.35);
+      border-bottom: 1px solid rgba(194, 155, 92, 0.35);
+    }
+
+    .cta-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .cta-inner h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      margin-bottom: 6px;
+    }
+
+    .cta-inner p {
+      color: rgba(203, 213, 225, 0.86);
+      font-size: 0.98rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #060a12;
+      color: #94a3b8;
+      padding: 72px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.8fr 0.8fr 1.15fr;
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    footer h4 {
+      color: #fff;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 16px;
+    }
+
+    footer ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer ul a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-contact p {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      padding-top: 24px;
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: #64748b;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .practices-grid,
+      .attorneys-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .trust-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .trust-item:nth-child(2) {
+        border-right: none;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links,
+      .nav-wrap .btn-outline-gold {
+        display: none;
+      }
+      .nav-toggle {
+        display: grid;
+        place-items: center;
+      }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 22px 28px 28px;
+        border-bottom: 1px solid var(--border-dark);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .practices-grid,
+      .attorneys-grid,
+      .testimonials-grid,
+      .trust-bar,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .trust-wrap {
+        margin-top: 24px;
+      }
+      .trust-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+      }
+      .trust-item:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="Vanguard Law Home">
+        <span class="crest" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L4 6v6c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V6l-8-4z"/>
+            <path d="M12 7v10M8 11h8"/>
+          </svg>
+        </span>
+        <span class="wordmark">Vanguard Law</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#practices">Practice Areas</a>
+        <a href="#attorneys">Attorneys</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn-outline-gold">Book Consultation</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Immigration &amp; Citizenship Counsel</div>
+          <h1>Citizenship and <em>Global Mobility</em></h1>
+          <p>
+            Authoritative legal representation for residency, executive work visas, investment citizenship, and complex appellate defense across twelve jurisdictions.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-gold">Request a Consultation</a>
+            <a href="#practices" class="btn-ghost">Explore Practice Areas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container trust-wrap">
+      <div class="trust-bar" aria-label="Firm credentials">
+        <div class="trust-item">
+          <strong>20+ Years</strong>
+          <span>Experience</span>
+        </div>
+        <div class="trust-item">
+          <strong>1,500+</strong>
+          <span>Cases Won</span>
+        </div>
+        <div class="trust-item">
+          <strong>98%</strong>
+          <span>Success Rate</span>
+        </div>
+        <div class="trust-item">
+          <strong>12 Jurisdictions</strong>
+          <span>Licensed Counsel</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="practices">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="sec-eyebrow">Areas of Counsel</span>
+          <h2>Practice Areas</h2>
+          <p>Strategic petitions, evidentiary rigor, and direct partner oversight for families, founders, and multinational enterprises.</p>
+        </div>
+
+        <div class="practices-grid">
+          <article class="practice-card">
+            <div class="practice-top">
+              <span class="practice-icon" aria-hidden="true">🏛</span>
+              <span class="practice-num">01</span>
+            </div>
+            <h3>Family Immigration</h3>
+            <p>End-to-end preparation and consular advocacy for spouses, children, and multi-generational households.</p>
+            <ul class="practice-list">
+              <li>Spousal &amp; fiancé(e) petitions</li>
+              <li>Adjustment of status &amp; consular processing</li>
+              <li>Waivers of inadmissibility</li>
+            </ul>
+          </article>
+
+          <article class="practice-card">
+            <div class="practice-top">
+              <span class="practice-icon" aria-hidden="true">💼</span>
+              <span class="practice-num">02</span>
+            </div>
+            <h3>Corporate &amp; Employment</h3>
+            <p>Cross-border talent mobility, treaty investor visas, and I-9 audit readiness for scaling organizations.</p>
+            <ul class="practice-list">
+              <li>O-1, L-1A, E-2 &amp; H-1B filings</li>
+              <li>PERM labor certification &amp; EB-2 NIW</li>
+              <li>Global compliance &amp; mobility audits</li>
+            </ul>
+          </article>
+
+          <article class="practice-card">
+            <div class="practice-top">
+              <span class="practice-icon" aria-hidden="true">⚖</span>
+              <span class="practice-num">03</span>
+            </div>
+            <h3>Citizenship &amp; Appeals</h3>
+            <p>Naturalization counseling, dual-nationality structuring, and assertive litigation before federal tribunals.</p>
+            <ul class="practice-list">
+              <li>Naturalization &amp; derivative claims</li>
+              <li>BIA &amp; federal court appeals</li>
+              <li>Removal &amp; asylum defense</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <span class="tag">Institutional Standard</span>
+          <h3>Precision Where Borders &amp; Law Intersect</h3>
+          <p>Every dossier is audited by senior immigration litigators before filing to prevent avoidable RFEs and delays.</p>
+        </div>
+
+        <div>
+          <span class="sec-eyebrow">About / Why Vanguard</span>
+          <h2>We Provide Decisive Legal Counsel</h2>
+          <p style="color: var(--ink-muted);">
+            Immigration law leaves no margin for boilerplate templates. Vanguard Law pairs former government adjudicators with cross-border litigators to protect your timeline and status.
+          </p>
+
+          <ul class="gold-checklist">
+            <li>
+              <span class="gold-check" aria-hidden="true">✓</span>
+              <span><strong>Partner-Led Case Architecture:</strong> Direct strategy from licensed attorneys—never handed off to unvetted call centers.</span>
+            </li>
+            <li>
+              <span class="gold-check" aria-hidden="true">✓</span>
+              <span><strong>Multi-Jurisdictional Coordination:</strong> Synchronized tax, residency, and citizenship filings across 12 jurisdictions.</span>
+            </li>
+            <li>
+              <span class="gold-check" aria-hidden="true">✓</span>
+              <span><strong>Transparent Milestone Tracking:</strong> Encrypted client portal with real-time filing statuses and interview briefings.</span>
+            </li>
+          </ul>
+
+          <a href="#contact" class="btn-gold">Schedule Case Evaluation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="attorneys">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Leadership</span>
+          <h2>Lead Attorneys</h2>
+          <p>Seasoned advocates recognized for complex adjudications, appellate briefs, and executive relocation.</p>
+        </div>
+
+        <div class="attorneys-grid">
+          <article class="attorney-card">
+            <div class="attorney-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="Arthur Pendelton, Managing Partner" />
+              <span class="initials-badge">AP</span>
+            </div>
+            <div class="attorney-body">
+              <h3>Arthur Pendelton, Esq.</h3>
+              <div class="attorney-role">Managing Partner</div>
+              <div class="attorney-bar">Admitted: New York, D.C. &amp; U.S. Supreme Court Bars</div>
+            </div>
+          </article>
+
+          <article class="attorney-card">
+            <div class="attorney-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Elena Rostova, Partner" />
+              <span class="initials-badge">ER</span>
+            </div>
+            <div class="attorney-body">
+              <h3>Elena Rostova, Esq.</h3>
+              <div class="attorney-role">Chair, Corporate Mobility</div>
+              <div class="attorney-bar">Admitted: California, Texas &amp; Solicitor (England &amp; Wales)</div>
+            </div>
+          </article>
+
+          <article class="attorney-card">
+            <div class="attorney-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" alt="David Mensah, Senior Counsel" />
+              <span class="initials-badge">DM</span>
+            </div>
+            <div class="attorney-body">
+              <h3>David Mensah, Esq.</h3>
+              <div class="attorney-role">Head of Appeals &amp; Citizenship</div>
+              <div class="attorney-bar">Admitted: Illinois, Florida &amp; Federal Circuit Courts</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials-section" id="insights">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="sec-eyebrow">Client Outcomes</span>
+          <h2>Client Testimonials</h2>
+          <p>Confidentiality is paramount; these reflections are shared with explicit client authorization.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="quote-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“Vanguard Law turned an eighteen-month consular stalemate into an approved residency packet in under ten weeks with zero requests for evidence.”</p>
+            </div>
+            <div class="client-meta">
+              <strong>Henrik Lindholm</strong>
+              <span>Founder • Nordic MedTech</span>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“Their appellate team dismantled an erroneous denial with surgical precision. Every hearing felt thoroughly rehearsed and calmly commanded.”</p>
+            </div>
+            <div class="client-meta">
+              <strong>Amara Osei</strong>
+              <span>Private Client • Federal Appeal</span>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“From executive L-1A transfers to our family’s naturalization interviews, Vanguard operates with the discipline of a premier institutional firm.”</p>
+            </div>
+            <div class="client-meta">
+              <strong>Carlos Mendoza</strong>
+              <span>VP Operations • Meridian Logistics</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container cta-inner">
+        <div>
+          <h2>Speak With an Immigration Attorney Today</h2>
+          <p>Confidential conflict-checked consultations available in person, by video, or by telephone.</p>
+        </div>
+        <a href="#contact" class="btn-gold">Book Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <a href="#home" class="brand" style="margin-bottom: 14px;">
+            <span class="crest" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L4 6v6c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V6l-8-4z"/>
+                <path d="M12 7v10M8 11h8"/>
+              </svg>
+            </span>
+            <span class="wordmark">Vanguard Law</span>
+          </a>
+          <p>450 Lexington Avenue, Suite 2800<br />New York, NY 10017</p>
+          <p>Tel: +1 (212) 555-0194<br />counsel@vanguardlaw.example</p>
+        </div>
+
+        <div>
+          <h4>Practice</h4>
+          <ul>
+            <li><a href="#practices">Family Immigration</a></li>
+            <li><a href="#practices">Corporate Mobility</a></li>
+            <li><a href="#practices">Citizenship &amp; Appeals</a></li>
+            <li><a href="#about">Investment Residency</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Firm</h4>
+          <ul>
+            <li><a href="#about">Why Vanguard</a></li>
+            <li><a href="#attorneys">Lead Attorneys</a></li>
+            <li><a href="#insights">Client Reviews</a></li>
+            <li><a href="#contact">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Client Desk</h4>
+          <p style="font-size: 0.88rem; margin-bottom: 14px;">Monday – Friday, 8:30 AM – 6:30 PM EST. Priority urgent detainer line monitored 24/7.</p>
+          <a href="#home" class="btn-outline-gold">Return to Top</a>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Attorney Advertising &amp; Legal Disclaimer:</strong> The information on this website is for general informational purposes only and does not constitute formal legal advice or establish an attorney-client relationship. Prior results do not guarantee a similar outcome.
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Vanguard Law LLP. All rights reserved.</span>
+        <span>Licensed in 12 Jurisdictions</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => {
+        const open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      links.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
